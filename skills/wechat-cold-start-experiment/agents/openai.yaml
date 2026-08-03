@@ -1,0 +1,4 @@
+interface:
+  display_name: "WeChat Cold Start"
+  short_description: "Design a measurable cold-start experiment"
+  default_prompt: "Use $wechat-cold-start-experiment to design a bounded image-post experiment for my new account."

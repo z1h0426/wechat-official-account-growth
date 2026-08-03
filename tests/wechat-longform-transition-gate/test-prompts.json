@@ -1,0 +1,59 @@
+{
+  "skill": "wechat-longform-transition-gate",
+  "version": "0.1.0",
+  "source_book": "《2026最快的公众号起号方式：贴图起号保姆级教程》 — 蜗牛King 👑（@isnail）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我的公众号连续发了三周贴图，大多数阅读都在相近区间，评论也开始围绕我的职场主题提问。现在什么时候可以开始转长文？",
+      "expected_behavior": "应激活 wechat-longform-transition-gate，并核对贴图表现稳定性、受众与长期职场主题的匹配度，再设计主题一致的长文小样，而不是直接全面切换。",
+      "notes": "正面场景：已有完整贴图批次和初步受众信号，明确询问转长文时机。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "有一篇贴图突然超过 1000 阅读，但其他内容只有一两百。我是不是已经达到门槛，可以以后全部发文章了？",
+      "expected_behavior": "应激活 wechat-longform-transition-gate，并拒绝把单篇爆款或 1000 阅读当作硬门槛；应检查批次表现是否可重复、受众是否匹配，并先用少量长文小样验证承接。",
+      "notes": "正面场景：用户正以单篇爆款和固定数字决定内容形态切换，需应用三项阶段门。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "贴图最近数据一直不错，可我试发的两篇长文几乎没人读。你帮我判断接下来该继续贴图、混合发布，还是逐步转长文。",
+      "expected_behavior": "应激活 wechat-longform-transition-gate，并从贴图稳定性、贴图受众与长文主题的匹配、长文小样承接三个方面诊断，最终给出唯一的下一周期状态和复盘指标。",
+      "notes": "正面场景：已有贴图反馈和长文小样，用户要求阶段门决策。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我刚注册公众号，一篇内容都没发过，想用贴图低成本起号。请帮我设计第一周发多少条、测哪些指标、什么时候复盘。",
+      "expected_behavior": "不应激活 wechat-longform-transition-gate，应激活 wechat-cold-start-experiment，为尚无有效样本的新号设计贴图最小实验。",
+      "notes": "跨 skill 混淆诱饵：明确应触发兄弟 skill wechat-cold-start-experiment，而不是讨论尚不存在的长文切换证据。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我有六张露营照片准备发公众号，帮我选出最容易让目标读者点赞评论的三张，并检查其中的人物照是否需要肖像授权。",
+      "expected_behavior": "不应激活 wechat-longform-transition-gate，应激活 wechat-image-value-filter，逐张检查互动价值、主题一致性和版权或肖像权。",
+      "notes": "跨 skill 混淆诱饵：这是单组图片筛选与合规问题，不是批次层面的贴图到长文迁移决策。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我的账号长期就是做摄影作品展示，贴图已经很稳定，最近有人建议公众号都应该升级成长文。我要不要转？",
+      "expected_behavior": "不应激活 wechat-longform-transition-gate；用户没有发展长文的目标，不能为了形式升级而强行切换。可先确认其长期内容承诺是否真的发生变化。",
+      "notes": "边界：具备稳定贴图数据，但长期定位本身是纯图片内容，缺少本 skill 所需的长文迁移目标。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我发了五篇贴图，其中两篇数据很好，但还看不出是否稳定。我未来确实想写育儿长文，现在该直接转还是继续观察？",
+      "expected_behavior": "应激活 wechat-longform-transition-gate，但应将稳定性判为数据不足，暂不做全面转长文决策；先约定并补齐一个完整贴图批次，同时检查高反馈内容是否吸引育儿目标受众。",
+      "notes": "边界：已经开始积累贴图反馈且有明确长文目标，但样本不足；应进入阶段门评估后触发判停条件。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条 should_trigger、2 条 should_not_trigger 和 2 条 edge_case。全部 should_not_trigger 必须通过，诱饵容错为 0；两条诱饵均明确指向同书兄弟 skill。"
+}

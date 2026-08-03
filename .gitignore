@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+*.tmp
+*.swp
+*.zip
+.env
+.env.*
+node_modules/
+dist/
+build/
+coverage/
+midscene_run/
+tmp/

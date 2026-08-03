@@ -1,0 +1,4 @@
+interface:
+  display_name: "WeChat Image Filter"
+  short_description: "Screen images for fit, value, and rights"
+  default_prompt: "Use $wechat-image-value-filter to review these images for audience fit, engagement value, and rights risk."

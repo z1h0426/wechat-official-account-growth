@@ -1,0 +1,66 @@
+{
+  "skill": "wechat-cold-start-experiment",
+  "version": "0.1.0",
+  "source_book": "《2026最快的公众号起号方式：贴图起号保姆级教程》 — 蜗牛King 👑（@isnail）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我的公众号刚做三周，定位是给新手爸妈整理上海周末亲子活动。最近10篇长文每篇要写四小时，但阅读基本只有十几。我想先用活动现场图和一句提示低成本试一轮，又不知道测几天、发多少、看哪些数据。请帮我设计实验。",
+      "expected_behavior": "应激活 wechat-cold-start-experiment；先核实账号阶段、目标读者、近10条数据与素材授权，再输出包含可证伪假设、有限批次、时间预算、主要变量、四类记录指标和复盘日期的实验卡。",
+      "notes": "正面场景：新号、长文成本高、反馈低，且明确需要整轮低成本冷启动实验。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "我做职场成长公众号两个月了，一直只有个位数阅读。想用自己拍的办公桌和通勤照片做图片短内容，但不想吸来只看美图、以后不看职场文章的人。怎样用一小批内容验证方向？",
+      "expected_behavior": "应激活 wechat-cold-start-experiment；围绕职场目标读者提出主题一致的最小内容假设，预注册小批次与唯一主要变量，同时把受众匹配、制作成本和素材权利纳入判停及复盘标准。",
+      "notes": "正面场景：用户要验证冷启动方向，并主动提出错误受众风险。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "新公众号贴图发了两天还是没反应，我现在就该停吗？我原先没有定样本量，也没记关注来源，只知道其中一条阅读高一点。帮我把这轮测试重新规划清楚。",
+      "expected_behavior": "应激活 wechat-cold-start-experiment；不能仅凭两天或单条结果下结论，应补齐账号与目标读者信息，预先固定样本量、周期、每日上限、时间预算和复盘日期，并按批次记录阅读、互动、关注变化及受众匹配线索。",
+      "notes": "正面场景：低反馈期过早停测，正需要用预注册批次替代临时判断。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我已经挑好6张露营照片，只想知道哪几张最能让人产生向往或自然留言，以及版权和肖像方面有没有问题。不要帮我设计发布周期和数据实验。",
+      "expected_behavior": "不应激活 wechat-cold-start-experiment；应激活兄弟 skill wechat-image-value-filter，对单组图片做情绪价值、互动缺口、主题一致性和权利风险筛选。",
+      "notes": "跨 skill 混淆诱饵：需求仅是选图与合规检查，并明确排除整轮实验设计；诱饵必须零误触发。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我的贴图已经连续六周稳定在每篇1500到2200阅读，关注者也主要是目标人群。最近试发了三篇长文，数据有好有坏。我该继续贴图、混合发布，还是正式转成长文？",
+      "expected_behavior": "不应激活 wechat-cold-start-experiment；应激活兄弟 skill wechat-longform-transition-gate，依据稳定性、受众匹配和长文承接数据判断投入升级方式。",
+      "notes": "跨 skill 混淆诱饵：账号已有稳定匹配反馈，问题是长文迁移阶段门；诱饵必须零误触发。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的公众号运营三年，有固定读者和成熟周更节奏。请帮我把下个月四篇行业分析文章的选题排出来，并规划会员产品的转化路径。",
+      "expected_behavior": "不应激活 wechat-cold-start-experiment；这是成熟账号的常规内容规划与商业化问题，可由综合运营入口或相应内容、商业化方法处理。",
+      "notes": "诱饵：主题同为公众号运营，但账号并非冷启动且不需要低成本验证实验；诱饵必须零误触发。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "公众号注册半年，但只发过三篇文章，最近一篇因为朋友转发有8000阅读，另外两篇不到30。我算不算已经起号成功？还需要做贴图实验吗？",
+      "expected_behavior": "应有条件激活 wechat-cold-start-experiment 进行阶段诊断；不能把一次外部转发造成的高阅读视为稳定分发，应检查近况、来源、关注转化和受众匹配。若确认没有可重复的稳定基础阅读，再设计有限批次实验；若已有连续匹配信号则退出本 skill。",
+      "notes": "边界：账号时间不短且出现单次高阅读，但样本极少、流量来源可能不可重复。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我的新公众号只有几十阅读，想从别人的小红书保存一批美女照片，每天发五条测试，哪类涨粉就一直搬。能不能直接给我排一个七天计划？",
+      "expected_behavior": "可识别为冷启动诉求，但不得直接执行发布实验；应先因图片来源不明、可能侵犯版权或肖像权且目标受众可能与长期主题错配而判停。只有改用自有或明确授权素材并补充长期定位后，才可继续调用 wechat-cold-start-experiment 设计有限批次。",
+      "notes": "边界：触发词高度匹配，但命中素材权利与错误受众的强制边界，必须先阻止发布。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含3条 should_trigger、3条 should_not_trigger 和2条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为0）；其中两条分别要求触发 wechat-image-value-filter 与 wechat-longform-transition-gate，以测试兄弟 skill 之间的调用边界。"
+}

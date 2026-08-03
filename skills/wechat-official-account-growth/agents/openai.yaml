@@ -1,0 +1,4 @@
+interface:
+  display_name: "WeChat Account Growth"
+  short_description: "Plan and diagnose WeChat account growth"
+  default_prompt: "Use $wechat-official-account-growth to diagnose my account stage and build the next operating cycle."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "WeChat Longform Gate"
+  short_description: "Decide when to transition into long-form"
+  default_prompt: "Use $wechat-longform-transition-gate to decide whether my account should continue image posts or test long-form."

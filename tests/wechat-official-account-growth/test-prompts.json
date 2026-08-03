@@ -1,0 +1,66 @@
+{
+  "skill": "wechat-official-account-growth",
+  "version": "0.1.0",
+  "source_book": "2026最快的公众号起号方式：贴图起号保姆级教程 — 蜗牛King",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我准备从零做一个面向职场新人的公众号，每周只有5小时，帮我制定第一周的完整起号计划。",
+      "expected_behavior": "应激活综合 skill，建立账号简报、诊断冷启动阶段，并编排定位一致的低成本实验、指标和复盘日期。",
+      "notes": "从零发展公众号并要求完整计划。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "公众号做了六周，每篇长文花四小时但只有十几阅读。我有一些自己拍的行业展会照片，接下来两周到底怎么调整？",
+      "expected_behavior": "应激活综合 skill，诊断高成本低反馈瓶颈，调度冷启动实验与图片筛选并给出可执行周期计划。",
+      "notes": "已有低迷账号，需求跨诊断、素材和计划。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "I want to grow a WeChat Official Account. I have image-post data, a long-form goal, and limited time. Build the next-cycle operating plan and decision rules.",
+      "expected_behavior": "应激活综合 skill，诊断阶段并根据数据路由到冷启动、筛图或长文阶段门。",
+      "notes": "英文综合运营请求。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "帮我把这篇公众号文章润色得更有感染力，再给10个标题。",
+      "expected_behavior": "不应激活本 skill；这是单篇写作编辑任务。",
+      "notes": "诱饵：公众号相关但非运营系统。零容错。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我已经有明确定位和发布计划，只想判断这8张照片哪些能发、有没有版权或肖像风险。",
+      "expected_behavior": "不应激活综合 skill，应激活 wechat-image-value-filter。",
+      "notes": "跨 skill 混淆诱饵：纯筛图任务。零容错。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我的贴图连续20篇数据已经整理好，只想判断是否该转长文，不需要完整运营计划。",
+      "expected_behavior": "不应激活综合 skill，应激活 wechat-longform-transition-gate。",
+      "notes": "跨 skill 混淆诱饵：纯阶段门任务。零容错。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我想做公众号，但还没想好写给谁，也不知道自己能投入多少时间，先给我一个万能起号方案。",
+      "expected_behavior": "可激活综合 skill，但应停在账号简报和定位澄清，不得直接输出万能发布计划。",
+      "notes": "边界：目标和资源不完整。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "我的公众号每月稳定十万阅读，现在想做付费社群和广告报价体系。",
+      "expected_behavior": "不应激活；账号已成熟且需求是商业化，不是本文覆盖的发展与冷启动流程。",
+      "notes": "边界：成熟账号的商业化需求。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "正向触发3条、诱饵3条、边界2条；全部诱饵必须通过，且包含两个兄弟 skill 混淆测试。"
+}

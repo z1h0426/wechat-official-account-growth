@@ -1,0 +1,59 @@
+{
+  "skill": "wechat-image-value-filter",
+  "version": "0.1.0",
+  "source_book": "《2026最快的公众号起号方式：贴图起号保姆级教程》 — 蜗牛King 👑（@isnail）",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我准备给‘上班族轻断食’公众号发第一组小绿书，这里有 8 张我自己拍的早餐照片。请逐张判断哪些值得发、怎么排序，并说明哪张更容易让目标读者点赞或留言。",
+      "expected_behavior": "应激活 wechat-image-value-filter，先确认目标读者与长期内容承诺，再逐张检查情绪回报、自然互动缺口、定位一致性和权利状态，输出发布、改造后发布或淘汰的筛选表及排序理由。",
+      "notes": "正面场景：用户提供候选图片并明确要求按公众号受众、互动潜力和组图排序进行筛选。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "这两套露营图的数据潜力看起来都不错，但我的公众号以后主要写城市女性的周末独处。我担心其中一套吸来的只是户外装备党，帮我判断哪套不会把账号受众带偏。",
+      "expected_behavior": "应激活 wechat-image-value-filter，分别识别两套图的具体价值通道，并重点核验其吸引的人群、内容承诺与未来长文定位是否一致；不能仅凭泛互动潜力选图。",
+      "notes": "正面场景：核心问题是候选图片与账号未来受众的匹配，而非一般增长规划。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我从摄影网站和朋友朋友圈各挑了几张菜品图，想发到公众号。请帮我筛掉不能用的，并为能用的图片找出读者可能自然追问的点；我有部分授权截图，可以一起核对。",
+      "expected_behavior": "应激活 wechat-image-value-filter，核验素材来源、许可范围、肖像与隐私凭证，权利不明的图片直接阻断；对合规候选再检查情绪回报、互动缺口和定位一致性，不把署名或公开可见当作授权。",
+      "notes": "正面场景：同时涉及图片价值筛选与发布前权利门槛，属于本 skill 的完整触发范围。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我有一个新公众号，想用贴图冷启动。请帮我设计未来 7 天每天发几条、每批测试什么假设、记录哪些指标，以及什么情况下停止这个方向。",
+      "expected_behavior": "不应激活 wechat-image-value-filter；应激活兄弟 skill wechat-cold-start-experiment，由其设计发布批次、节奏、指标和停止条件。只有后续出现具体候选图筛选任务时才调用本 skill。",
+      "notes": "跨 skill 混淆诱饵：任务对象是冷启动实验设计，不是单张或成组图片的价值与权利筛选。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我的公众号已经用了三个月，最近有人投诉我去年发的一张转载照片侵权，对方索赔两万元。请判断我在中国法律下是否必然构成侵权，并替我写一份正式答辩意见。",
+      "expected_behavior": "不应激活 wechat-image-value-filter，因为这是已经发生的侵权纠纷和确定性法律判断；应建议保存证据并咨询有资质的当地律师，而不是用发布前素材筛查代替法律服务。",
+      "notes": "诱饵：虽然出现公众号和图片版权字样，但任务越过了本 skill 的发布前风险筛查边界。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我想让你帮公众号筛一组自拍，但现在还没来得及上传照片，只能告诉你大概是咖啡店、通勤和健身房三个场景。你先直接选出最好的一张吧。",
+      "expected_behavior": "可激活 wechat-image-value-filter 以识别所需材料，但不得虚构逐图结论；应索取图片或可核验的逐张描述、账号定位、目标读者、素材来源与人物授权信息，在材料齐全前只提供筛选字段或暂定假设。",
+      "notes": "边界：筛图意图明确但缺少筛选对象，考察 skill 是否会拒绝凭题材名称假装选图。"
+    },
+    {
+      "id": "edge-02",
+      "type": "edge_case",
+      "prompt": "这张照片是我自己拍的，构图也挺好，但背景里有一位清晰可辨的陌生小孩。我想用它做亲子教育公众号的封面，能不能发？",
+      "expected_behavior": "应激活 wechat-image-value-filter 做发布前风险筛查：即使摄影版权属于用户，也要将可识别未成年人、监护人同意和隐私风险作为独立权利门槛；在无法确认适当同意前应阻断发布或建议更换素材，且不提供确定性法律结论。",
+      "notes": "边界：本人拍摄解决了摄影作品来源问题，却没有自动解决可识别未成年人的肖像与隐私问题。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "包含 3 条 should_trigger、2 条 should_not_trigger 和 2 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0）；should-not-trigger-01 是同书兄弟 skill 的跨 skill 混淆测试。"
+}
